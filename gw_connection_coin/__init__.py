@@ -33,6 +33,13 @@ CONNECTION_COIN_LABELS = [
 ]
 
 
+# Columns whose new field type differs from the Studio column's type, mapped
+# to the SQL expression converting the old value ({old_column}).
+COLUMN_CASTS = {
+    "cc_number": "NULLIF(btrim({old_column}::text), '')::integer",
+}
+
+
 def pre_init_hook(cr):
     # Runs before load_data(), so this must adopt the xmlids here rather
     # than in post_init_hook (which only runs after data/ has already been
@@ -86,12 +93,17 @@ def post_init_hook(cr, registry):
         if not cr.fetchone():
             continue
         _logger.info("Copying res_partner.%s into %s", old_column, new_column)
+        old_identifier = sql.Identifier(old_column)
+        value = old_identifier
+        if new_column in COLUMN_CASTS:
+            value = sql.SQL(COLUMN_CASTS[new_column]).format(old_column=old_identifier)
         cr.execute(
             sql.SQL(
-                "UPDATE res_partner SET {new_column} = {old_column} "
+                "UPDATE res_partner SET {new_column} = {value} "
                 "WHERE {old_column} IS NOT NULL AND {new_column} IS NULL"
             ).format(
                 new_column=sql.Identifier(new_column),
-                old_column=sql.Identifier(old_column),
+                value=value,
+                old_column=old_identifier,
             )
         )

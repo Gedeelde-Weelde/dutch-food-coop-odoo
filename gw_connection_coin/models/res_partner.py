@@ -29,7 +29,7 @@ class ResPartner(models.Model):
         "inactief": "gw_connection_coin.category_cc_inactief",
     }
 
-    cc_number = fields.Char(string="CC Number")
+    cc_number = fields.Integer(string="CC Number")
     cc_renewal_date = fields.Date(string="CC Renewal Date")
     cc_end_date = fields.Date(string="CC End Date")
     cc_start_date = fields.Date(string="CC Start Date")
@@ -214,15 +214,7 @@ class ResPartner(models.Model):
 
     def _compute_connection_coin_status(self):
         self.ensure_one()
-        # cc_number is a Char field, so "0" is a non-empty string and
-        # `bool(self.cc_number)` would wrongly treat it as a valid number.
-        # TODO: once cc_number is changed to an Integer field, this can go
-        # back to a plain `if not self.cc_number:` check.
-        try:
-            has_cc_number = int(self.cc_number) > 0
-        except (TypeError, ValueError):
-            has_cc_number = False
-        if not has_cc_number:
+        if self.cc_number <= 0:
             return None
         today = fields.Date.context_today(self)
         if self.cc_start_date and self.cc_start_date > today:
@@ -252,7 +244,7 @@ class ResPartner(models.Model):
 
     @api.model
     def _cron_update_connection_coin_labels(self):
-        partners = self.search([("cc_number", "!=", False)])
+        partners = self.search([("cc_number", ">", 0)])
         partners._update_connection_coin_labels()
 
     @api.model
