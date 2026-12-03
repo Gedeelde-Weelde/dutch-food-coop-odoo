@@ -19,7 +19,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() + relativedelta(days=10),
             }
@@ -34,7 +34,7 @@ class TestResPartner(TransactionCase):
         )
         partner.write(
             {
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() + relativedelta(days=10),
             }
@@ -45,7 +45,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() + relativedelta(days=10),
             }
@@ -59,7 +59,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.from_string("2026-01-01"),
             }
@@ -71,7 +71,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.from_string("2026-01-01"),
             }
@@ -83,7 +83,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.from_string("2026-01-01"),
                 "cc_reminder_sent_date": fields.Date.today(),
@@ -103,7 +103,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.from_string("2026-01-01"),
                 "cc_reminder_sent_date": fields.Date.today(),
@@ -116,7 +116,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.from_string("2026-01-01"),
             }
@@ -133,7 +133,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_end_date": fields.Date.today() - relativedelta(days=1),
             }
@@ -148,7 +148,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.from_string("2026-01-01"),
                 "cc_reminder_sent_date": fields.Date.today(),
@@ -161,7 +161,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.from_string("2026-01-01"),
             }
@@ -176,7 +176,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() + relativedelta(days=10),
             }
@@ -192,7 +192,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() + relativedelta(days=10),
             }
@@ -222,7 +222,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.from_string("2026-01-01"),
             }
@@ -235,7 +235,7 @@ class TestResPartner(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.from_string("2026-01-01"),
             }
@@ -332,7 +332,7 @@ class TestResPartnerConnectionCoinCron(TransactionCase):
         today = fields.Date.today()
         self.partner.write(
             {
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": today + relativedelta(days=10),
             }
@@ -346,7 +346,7 @@ class TestResPartnerConnectionCoinCron(TransactionCase):
         today = fields.Date.today()
         self.partner.write(
             {
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": today + relativedelta(days=10),
                 "cc_reminder_sent_date": today,
@@ -360,7 +360,7 @@ class TestResPartnerConnectionCoinCron(TransactionCase):
         today = fields.Date.today()
         self.partner.write(
             {
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": today + relativedelta(days=40),
             }
@@ -376,7 +376,7 @@ class TestResPartnerConnectionCoinCron(TransactionCase):
         today = fields.Date.today()
         self.partner.write(
             {
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": today + relativedelta(days=1),
             }
@@ -390,7 +390,7 @@ class TestResPartnerConnectionCoinCron(TransactionCase):
         overdue_verleng = today - relativedelta(months=3)
         self.partner.write(
             {
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": overdue_verleng,
             }
@@ -406,7 +406,7 @@ class TestResPartnerConnectionCoinCron(TransactionCase):
         recent_verleng = today - relativedelta(days=10)
         self.partner.write(
             {
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": recent_verleng,
             }
@@ -420,7 +420,7 @@ class TestResPartnerConnectionCoinCron(TransactionCase):
         today = fields.Date.today()
         self.partner.write(
             {
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": False,
                 "cc_end_date": today - relativedelta(months=3),
@@ -432,14 +432,10 @@ class TestResPartnerConnectionCoinCron(TransactionCase):
 
 
 class TestResPartnerConnectionCoinValidation(TransactionCase):
-    def test_non_numeric_cc_nummer_raises(self):
-        with self.assertRaises(ValidationError):
-            self.env["res.partner"].create({"name": "Test Partner", "cc_number": "ABC"})
-
     def test_cc_nummer_too_long_raises(self):
         with self.assertRaises(ValidationError):
             self.env["res.partner"].create(
-                {"name": "Test Partner", "cc_number": "123456"}
+                {"name": "Test Partner", "cc_number": 123456}
             )
 
     def test_cc_end_date_requires_nummer(self):
@@ -459,7 +455,7 @@ class TestResPartnerConnectionCoinValidation(TransactionCase):
             self.env["res.partner"].create(
                 {
                     "name": "Test Partner",
-                    "cc_number": "711",
+                    "cc_number": 711,
                     "cc_start_date": DEFAULT_CC_START_DATE,
                 }
             )
@@ -468,7 +464,7 @@ class TestResPartnerConnectionCoinValidation(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() + relativedelta(days=10),
             }
@@ -480,7 +476,7 @@ class TestResPartnerConnectionCoinValidation(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() + relativedelta(days=10),
             }
@@ -492,7 +488,7 @@ class TestResPartnerConnectionCoinValidation(TransactionCase):
             self.env["res.partner"].create(
                 {
                     "name": "Test Partner",
-                    "cc_number": "711",
+                    "cc_number": 711,
                     "cc_renewal_date": fields.Date.today() + relativedelta(days=10),
                 }
             )
@@ -509,7 +505,7 @@ class TestResPartnerConnectionCoinValidation(TransactionCase):
             self.env["res.partner"].create(
                 {
                     "name": "Test Partner",
-                    "cc_number": "711",
+                    "cc_number": 711,
                     "cc_start_date": begin,
                     "cc_renewal_date": begin - relativedelta(days=1),
                 }
@@ -521,7 +517,7 @@ class TestResPartnerConnectionCoinValidation(TransactionCase):
             self.env["res.partner"].create(
                 {
                     "name": "Test Partner",
-                    "cc_number": "711",
+                    "cc_number": 711,
                     "cc_start_date": begin,
                     "cc_end_date": begin - relativedelta(days=1),
                 }
@@ -535,7 +531,7 @@ class TestResPartnerConnectionCoinValidation(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": future_begin,
                 "cc_renewal_date": future_begin + relativedelta(days=1),
             }
@@ -558,7 +554,7 @@ class TestResPartnerConnectionCoinLabels(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() + relativedelta(days=10),
             }
@@ -569,7 +565,7 @@ class TestResPartnerConnectionCoinLabels(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() - relativedelta(days=1),
             }
@@ -580,7 +576,7 @@ class TestResPartnerConnectionCoinLabels(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_end_date": fields.Date.today(),
             }
@@ -591,22 +587,20 @@ class TestResPartnerConnectionCoinLabels(TransactionCase):
         partner = self.env["res.partner"].create({"name": "Test Partner"})
         self.assertFalse(self._label(partner))
 
-    def test_empty_string_nummer_gets_no_label(self):
+    def test_zero_default_nummer_gets_no_label(self):
         partner = self.env["res.partner"].create(
-            {"name": "Test Partner", "cc_number": ""}
+            {"name": "Test Partner", "cc_number": 0}
         )
         self.assertFalse(self._label(partner))
 
     def test_zero_nummer_gets_no_label(self):
-        # cc_number is a Char field, so "0" is a non-empty, truthy string;
-        # a plain `bool(cc_number)` check would wrongly treat this as a
-        # valid, active coin.
+        # 0 is not a valid coin number, so it must not count as an active coin.
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "0",
-                "cc_start_date": DEFAULT_CC_START_DATE,
-                "cc_renewal_date": fields.Date.today() + relativedelta(days=10),
+                "cc_number": 0,
+                "cc_start_date": None,
+                "cc_renewal_date": None,
             }
         )
         self.assertFalse(self._label(partner))
@@ -615,7 +609,7 @@ class TestResPartnerConnectionCoinLabels(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() + relativedelta(days=10),
             }
@@ -630,7 +624,7 @@ class TestResPartnerConnectionCoinLabels(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() - relativedelta(days=1),
             }
@@ -646,7 +640,7 @@ class TestResPartnerConnectionCoinLabels(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() - relativedelta(days=1),
             }
@@ -660,7 +654,7 @@ class TestResPartnerConnectionCoinLabels(TransactionCase):
         partner = self.env["res.partner"].create(
             {
                 "name": "Test Partner",
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": DEFAULT_CC_START_DATE,
                 "cc_renewal_date": fields.Date.today() + relativedelta(days=10),
                 "category_id": [(4, other_tag.id)],
