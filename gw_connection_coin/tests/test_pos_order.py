@@ -68,7 +68,7 @@ class TestPosOrderAnonymization(TransactionCase):
     def test_cc_renewal_date_advanced_one_year_on_connection_coin_order(self):
         self.partner.write(
             {
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": fields.Date.from_string("2020-01-01"),
                 "cc_renewal_date": fields.Date.from_string("2026-01-01"),
             }
@@ -84,7 +84,7 @@ class TestPosOrderAnonymization(TransactionCase):
     def test_cc_renewal_date_unchanged_on_regular_order(self):
         self.partner.write(
             {
-                "cc_number": "711",
+                "cc_number": 711,
                 "cc_start_date": fields.Date.from_string("2020-01-01"),
                 "cc_renewal_date": fields.Date.from_string("2026-01-01"),
             }
